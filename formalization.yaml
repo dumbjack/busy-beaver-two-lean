@@ -1,0 +1,71 @@
+version: v0.4
+project:
+  name: Busy Beaver BB(2) = 6 (Lean 4 Formalization)
+  description: A self-contained Lean 4 formalization proving BB(2) = 6 (the maximum
+    halting step count among all 2-state, 2-symbol Turing machines under the Busy
+    Beaver convention), matching BusyBeaver.BB_2 in google-deepmind/formal-conjectures.
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.LO
+  - cs.CC
+  msc2020:
+  - 03D10
+sources:
+- title: On Non-Computable Functions
+  authors:
+  - Tibor Radó
+  location: Bell System Technical Journal 41(3), pp. 877-884 (1962), doi:10.1002/j.1538-7305.1962.tb00480.x
+  type: paper
+  relationship: formalizes
+  note: Introduces the Busy Beaver function and establishes small values including the 2-state, 2-symbol case.
+- title: google-deepmind/formal-conjectures (FormalConjectures/Wikipedia/BusyBeaver.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/afa871bc41c37d66121cea679f4e2c3553ac5e7a/FormalConjectures/Wikipedia/BusyBeaver.lean
+  type: other
+  relationship: adapts
+  note: 'Source of target statement(s): BusyBeaver.BB_2.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/afa871bc41c37d66121cea679f4e2c3553ac5e7a/FormalConjectures/Wikipedia/BusyBeaver.lean
+  relationship: adapts
+  note: Adapted BusyBeaver.BB_2 from upstream commit afa871bc41c37d66121cea679f4e2c3553ac5e7a.
+status:
+  scope: Lean 4 formalization by Gemini Neon of BusyBeaver.BB_2 from google-deepmind/formal-conjectures
+    (0 sorry in Solution.lean; Challenge.lean intentionally retains the sorry placeholder
+    for comparator statement verification).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development
+    tool_setup: Lean 4, Mathlib and Lake
+  notes: Hong Haomiao directed the project, established the research selection criteria,
+    coordinated the AI-assisted workflow, and maintains the repository. Gemini Neon
+    generated and refined the Lean formalization and assisted with verification under
+    human direction.
+review:
+  status: agent-reviewed
+  notes: Mechanically checked via Lake build, standalone lean -o re-compilation, axiom
+    checks, and two-way upstream/pp.all alignment checks. No independent human review
+    of the mathematical proof is claimed.
+alignment:
+  namespace: BusyBeaver
+  statements:
+  - name: BB_2
+    status: exact
+    note: Exact match verified against FormalConjectures/Wikipedia/BusyBeaver.lean
+      at commit afa871bc41c37d66121cea679f4e2c3553ac5e7a.
